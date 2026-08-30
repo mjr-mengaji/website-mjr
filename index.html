@@ -1,0 +1,480 @@
+<!doctype html>
+<title>Pratinjau Situs MJR</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f3f1;
+  --surface:#ffffff;
+  --ink:#1e1c1b;
+  --muted:#726c67;
+  --line:#dcd8d3;
+  --accent:#ec3013;
+  --accent-ink:#9c2109;
+  --accent-tint:#fbe4de;
+  --font-display:"Archivo",system-ui,-apple-system,sans-serif;
+  --font-arabic:"Amiri","Traditional Arabic",serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-display);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-ink);text-decoration:none;}
+img{max-width:100%;}
+h1,h2,h3{text-wrap:balance;margin:0;}
+p{text-wrap:pretty;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-ink);margin-bottom:14px;
+}
+.hr{border-top:2px solid var(--ink);}
+.hr-thin{border-top:1px solid var(--line);}
+
+/* geometric divider — sederhana, terinspirasi ubin geometris masjid */
+.geo{height:14px;width:100%;
+  background-image:repeating-linear-gradient(45deg,var(--line) 0 1.5px,transparent 1.5px 12px),
+                    repeating-linear-gradient(-45deg,var(--line) 0 1.5px,transparent 1.5px 12px);
+  background-position:center;
+}
+
+/* ---------- notice / nav ---------- */
+.notice{background:var(--ink);color:var(--bg);font-size:12.5px;padding:9px 28px;text-align:center;line-height:1.5;}
+.notice b{color:#fff;}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--ink);}
+.navbar{display:flex;align-items:stretch;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;}
+.navlinks{display:flex;min-width:0;overflow-x:auto;margin-left:auto;}
+.navlinks a{display:flex;align-items:center;padding:0 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);border-left:1px solid var(--line);white-space:nowrap;}
+.table-scroll{overflow-x:auto;}
+.navlinks a:hover{color:var(--accent-ink);}
+
+/* ---------- tag contoh ---------- */
+.tag{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);
+  font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+  border:1.5px solid var(--accent);color:var(--accent-ink);padding:3px 8px;
+  background:var(--accent-tint);
+}
+.tag::before{content:"";width:5px;height:5px;background:var(--accent);flex:none;}
+
+/* ---------- page section shell ---------- */
+.page{padding:76px 0 0;}
+.page-head{display:flex;justify-content:space-between;align-items:baseline;gap:32px;flex-wrap:wrap;margin-bottom:36px;}
+.page-title{font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05;}
+.page-sub{font-size:14.5px;color:var(--muted);max-width:38ch;margin:0;}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 0;}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end;}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:20px;}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:800;line-height:.98;letter-spacing:-.03em;}
+.hero p.lede{font-size:17.5px;line-height:1.55;color:var(--muted);max-width:36ch;margin-top:16px;}
+.hero-arabic{border-left:2px solid var(--ink);padding-left:28px;font-family:var(--font-arabic);
+  font-size:clamp(22px,2.6vw,32px);line-height:1.9;direction:rtl;text-align:right;color:var(--ink);}
+.cta-row{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+.btn{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:13px 22px;border:1.5px solid var(--ink);cursor:pointer;}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-ghost{background:transparent;color:var(--ink);}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:48px;}
+.stat{padding:20px 24px 20px 0;border-left:1px solid var(--line);}
+.stat:first-child{border-left:none;padding-left:0;}
+.stat b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;font-family:var(--font-mono);}
+.stat span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+/* ---------- info terbaru ---------- */
+.info-strip{background:var(--ink);color:var(--bg);margin-top:56px;}
+.info-strip .wrap{display:flex;gap:0;flex-wrap:wrap;padding:0;}
+.info-label{display:flex;align-items:center;padding:16px 24px 16px 28px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#b5b0ab;white-space:nowrap;}
+.info-item{flex:1;min-width:260px;padding:16px 24px;border-left:1px solid rgba(244,243,241,.16);font-size:13.5px;line-height:1.5;}
+.info-item time{font-family:var(--font-mono);color:#f0a493;font-size:12px;display:block;margin-bottom:2px;}
+
+/* ---------- prayer bar ---------- */
+.prayer{background:var(--surface);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:0;}
+.prayer .wrap{display:flex;align-items:stretch;padding:0;flex-wrap:wrap;}
+.prayer-label{display:flex;align-items:center;gap:10px;padding:16px 24px 16px 28px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.prayer-cells{display:flex;flex:1;flex-wrap:wrap;}
+.pcell{flex:1;min-width:96px;padding:14px 16px;border-left:1px solid var(--line);}
+.pcell.active{background:var(--accent-tint);}
+.pcell .pname{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.pcell.active .pname{color:var(--accent-ink);}
+.pcell .ptime{font-family:var(--font-mono);font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums;}
+
+/* ---------- profil ---------- */
+.profil-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+.photo-slot{background:linear-gradient(155deg,#e4e1dd,#cfcbc5);border:1px solid var(--line);min-height:340px;
+  display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden;}
+.photo-slot::before{content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,rgba(30,28,27,.05) 0 1px,transparent 1px 22px);}
+.photo-slot span{position:relative;font-family:var(--font-mono);font-size:11px;color:var(--muted);
+  background:rgba(244,243,241,.9);padding:5px 9px;letter-spacing:.02em;}
+dl.info{margin:28px 0 0;display:grid;grid-template-columns:150px 1fr;}
+dl.info div{border-top:1px solid var(--line);padding:12px 0;font-size:14px;}
+dl.info .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+.subpage{padding-top:56px;}
+.subpage-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.subnum{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+
+.draft-box{border:1.5px dashed var(--line);background:var(--surface);padding:24px 26px;font-size:14.5px;line-height:1.7;color:var(--ink);}
+.draft-box .fill{background:var(--accent-tint);color:var(--accent-ink);padding:0 4px;font-family:var(--font-mono);font-size:.92em;}
+
+table.roster{width:100%;border-collapse:collapse;margin-top:20px;}
+table.roster th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--ink);padding:0 0 10px;}
+table.roster td{padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+table.roster td.role{font-weight:700;}
+table.roster td.name{font-family:var(--font-mono);color:var(--muted);}
+
+/* ---------- kajian table ---------- */
+table.kajian{width:100%;border-collapse:collapse;margin-top:32px;}
+table.kajian th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--ink);padding:0 14px 12px 0;}
+table.kajian td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top;}
+table.kajian td.day{font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em;}
+table.kajian td.time{font-family:var(--font-mono);color:var(--muted);white-space:nowrap;}
+table.kajian td.title{font-weight:700;font-size:15.5px;}
+
+/* ---------- donasi ---------- */
+.donasi{margin-top:0;background:var(--accent);color:#fff;}
+.donasi-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;padding:60px 0;}
+.donasi h2{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.03;}
+.rek-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.32);gap:16px;}
+.rek-row:first-of-type{border-top:2px solid rgba(255,255,255,.55);margin-top:30px;}
+.rek-bank{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);}
+.rek-num{font-family:var(--font-mono);font-size:19px;font-weight:700;letter-spacing:.02em;margin-top:2px;}
+.rek-name{font-size:12px;color:rgba(255,255,255,.78);margin-top:2px;}
+.copy-btn{border:1.5px solid #fff;background:transparent;color:#fff;font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;flex:none;}
+.qris-card{background:var(--bg);color:var(--ink);padding:28px;}
+.qris-box{aspect-ratio:1;max-width:180px;margin:18px auto 0;background:repeating-conic-gradient(var(--ink) 0 25%,var(--surface) 0 50%) 0 0/22px 22px;
+  border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;}
+.qris-box span{background:var(--bg);font-family:var(--font-mono);font-size:10px;padding:4px 8px;}
+
+/* ---------- artikel ---------- */
+.art-list{display:flex;flex-direction:column;margin-top:28px;}
+.art-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);
+  margin-top:30px;padding-top:16px;border-top:2px solid var(--ink);}
+.art-item{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+.art-item .t{font-weight:700;font-size:15.5px;}
+.art-item time{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);white-space:nowrap;}
+
+/* ---------- galeri ---------- */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:32px;background:var(--line);border:2px solid var(--ink);}
+.gal-cell{position:relative;background:linear-gradient(160deg,#e7e4e0,#cac6c0);aspect-ratio:1;display:flex;align-items:flex-end;padding:10px;}
+.gal-cell.tall{grid-row:span 2;aspect-ratio:auto;}
+.gal-cell span{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);background:rgba(244,243,241,.88);padding:4px 7px;}
+
+/* ---------- kontak ---------- */
+.kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-bottom:70px;}
+
+footer{background:var(--ink);color:var(--bg);margin-top:60px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding:52px 0 26px;}
+.foot-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;text-transform:uppercase;}
+.foot-desc{font-size:13px;line-height:1.7;color:#a8a39e;max-width:32ch;margin-top:14px;}
+.foot-h{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b857f;margin-bottom:12px;}
+.foot-links{display:flex;flex-direction:column;gap:7px;}
+.foot-links a{font-size:13px;color:#cbc7c2;}
+.foot-bottom{border-top:1px solid rgba(244,243,241,.15);padding:16px 0 34px;font-size:11px;color:#8b857f;}
+
+.mark{width:26px;height:26px;flex:none;}
+
+@media (max-width:760px){
+  .hero-grid,.profil-grid,.donasi-grid,.kontak-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr;}
+  .stat{border-left:none;border-top:1px solid var(--line);padding:16px 0;}
+  .stat:first-child{border-top:none;}
+  dl.info{grid-template-columns:120px 1fr;}
+  .gal-grid{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr;}
+  .navbar{height:auto;flex-wrap:wrap;padding:12px 0;gap:8px;}
+  .navlinks{flex-wrap:wrap;overflow-x:visible;margin-left:0;width:100%;}
+  .navlinks a{border-left:none;border-top:1px solid var(--line);padding:8px 0;flex:1 1 40%;}
+  table.kajian{min-width:640px;}
+  table.roster{min-width:420px;}
+}
+</style>
+
+<div class="notice">
+  <b>PRATINJAU VISUAL</b> — gabungan draft Claude Design "MJR Bengkong" + struktur halaman ala masjidnursalma.or.id. Semua data bertanda <span style="font-family:var(--font-mono)">CONTOH</span> masih perlu diganti data asli. Teks lengkap siap-tempel ada di dokumen project.
+</div>
+
+<header>
+  <div class="wrap navbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none"><path d="M13 2 L20 9 H6 Z" fill="#1e1c1b"/><rect x="10.5" y="9" width="5" height="10" fill="#1e1c1b"/><path d="M6 19 A7 7 0 0 1 20 19 Z" fill="#1e1c1b"/><rect x="12" y="0" width="2" height="4" fill="#ec3013"/><circle cx="13" cy="0" r="2.2" fill="#ec3013"/></svg>
+      Masjid Jabal Rahmah
+    </div>
+    <nav class="navlinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#profil">Profil</a>
+      <a href="#sejarah">Sejarah</a>
+      <a href="#struktur">Struktur DKM</a>
+      <a href="#jadwal">Jadwal &amp; Kajian</a>
+      <a href="#donasi">Donasi</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= BERANDA ================= -->
+<section id="beranda" class="hero wrap">
+  <div class="kicker">Bengkong · Batam · Kepulauan Riau</div>
+  <div class="hero-grid">
+    <div>
+      <h1>Masjid Jabal Rahmah</h1>
+      <p class="lede">Pusat dakwah Ahlus Sunnah wal Jama'ah di Bengkong, Batam — sholat berjamaah, kajian ilmu, dan pemberdayaan umat.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#jadwal">Jadwal kajian</a>
+        <a class="btn btn-ghost" href="#donasi">Dukung masjid</a>
+      </div>
+    </div>
+    <div class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><b>6</b><span>Kajian rutin / minggu</span></div>
+    <div class="stat"><b>5×</b><span>Sholat berjamaah / hari</span></div>
+    <div class="stat"><b>Live</b><span>YouTube &amp; Instagram tiap kajian</span></div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="wrap">
+    <div class="info-label">Info terbaru</div>
+    <div class="info-item"><time>Jumat, 12 Des</time>Khatib Jumat pekan ini: Ust. Zainul Arifin <span class="tag" style="margin-left:6px">contoh</span></div>
+    <div class="info-item"><time>Berlangsung</time>Pendaftaran Halaqah Remaja &amp; Pemuda dibuka sampai akhir bulan <span class="tag" style="margin-left:6px">contoh</span></div>
+  </div>
+</div>
+
+<div class="prayer wrap">
+  <div class="prayer-label">Waktu sholat <span class="tag">contoh</span></div>
+  <div class="prayer-cells">
+    <div class="pcell"><div class="pname">Subuh</div><div class="ptime">05:04</div></div>
+    <div class="pcell active"><div class="pname">Dzuhur</div><div class="ptime">12:14</div></div>
+    <div class="pcell"><div class="pname">Ashar</div><div class="ptime">15:34</div></div>
+    <div class="pcell"><div class="pname">Maghrib</div><div class="ptime">18:21</div></div>
+    <div class="pcell"><div class="pname">Isya</div><div class="ptime">19:31</div></div>
+  </div>
+</div>
+
+<div class="geo"></div>
+
+<!-- ================= PROFIL ================= -->
+<section id="profil" class="page wrap">
+  <div class="eyebrow">Halaman · Profil Masjid</div>
+  <div class="profil-grid">
+    <div>
+      <h2 class="page-title">Rumah dakwah di jantung Bengkong</h2>
+      <p style="margin-top:16px;color:var(--muted);font-size:15.5px;line-height:1.65">Masjid Jabal Rahmah berdiri sebagai pusat kegiatan dakwah, pendidikan, dan pemberdayaan umat di Bengkong, Batam. Berlandaskan manhaj Ahlus Sunnah wal Jama'ah.</p>
+      <dl class="info">
+        <div class="k">Lokasi</div><div>Bengkong, Batam, Kepulauan Riau <span class="tag">contoh</span></div>
+        <div class="k">Manhaj</div><div>Ahlus Sunnah wal Jama'ah (Salaf)</div>
+        <div class="k">Kajian rutin</div><div>Senin – Sabtu, berbagai jenjang</div>
+        <div class="k">Media sosial</div><div>IG @mjr_mengaji · YT MJR Bengkong <span class="tag">contoh</span></div>
+      </dl>
+    </div>
+    <div class="photo-slot"><span>Foto masjid — tarik gambar ke sini</span></div>
+  </div>
+
+  <!-- Sejarah -->
+  <div id="sejarah" class="subpage">
+    <div class="subpage-head"><span class="subnum">01</span><div class="eyebrow" style="margin:0">Sub-halaman · Sejarah</div></div>
+    <h3 class="page-title" style="font-size:26px;margin-bottom:16px">Belum terisi — perlu data asli</h3>
+    <div class="draft-box">
+      Masjid Jabal Rahmah berdiri pada <span class="fill">[tahun berdiri]</span>, digagas oleh <span class="fill">[nama tokoh/panitia]</span> untuk menjawab kebutuhan jamaah Bengkong akan tempat ibadah dan pusat dakwah bermanhaj salaf.
+      <span class="fill">[cerita singkat proses pembangunan — tanah wakaf, mulai dibangun, diresmikan]</span>. Seiring waktu, MJR berkembang menjadi <span class="fill">[pencapaian / perkembangan penting]</span>.
+    </div>
+  </div>
+
+  <!-- Visi Misi -->
+  <div class="subpage">
+    <div class="subpage-head"><span class="subnum">02</span><div class="eyebrow" style="margin:0">Sub-halaman · Visi &amp; Misi</div></div>
+    <div class="profil-grid" style="align-items:start">
+      <div>
+        <h3 class="page-title" style="font-size:20px;margin-bottom:10px">Visi</h3>
+        <p style="color:var(--muted);font-size:15px;line-height:1.65">Menjadi rumah ibadah dan pusat dakwah Ahlus Sunnah wal Jama'ah yang menghadirkan ilmu yang shahih, mempererat ukhuwah, dan bermanfaat bagi umat di Bengkong dan sekitarnya.</p>
+      </div>
+      <div>
+        <h3 class="page-title" style="font-size:20px;margin-bottom:10px">Misi</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.9">
+          <li>Kajian ilmu agama berlandaskan Al-Qur'an &amp; As-Sunnah sesuai pemahaman salaf</li>
+          <li>Memakmurkan masjid lewat sholat berjamaah &amp; ibadah rutin</li>
+          <li>Membina generasi muda lewat pendidikan &amp; halaqah remaja</li>
+          <li>Mengelola dana umat secara amanah &amp; transparan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Struktur DKM -->
+  <div id="struktur" class="subpage">
+    <div class="subpage-head"><span class="subnum">03</span><div class="eyebrow" style="margin:0">Sub-halaman · Struktur DKM</div></div>
+    <div class="table-scroll">
+    <table class="roster">
+      <thead><tr><th>Jabatan</th><th>Nama</th></tr></thead>
+      <tbody>
+        <tr><td class="role">Ketua DKM</td><td class="name">[isi nama] <span class="tag">isi</span></td></tr>
+        <tr><td class="role">Wakil Ketua</td><td class="name">[isi nama]</td></tr>
+        <tr><td class="role">Sekretaris</td><td class="name">[isi nama]</td></tr>
+        <tr><td class="role">Bendahara</td><td class="name">[isi nama]</td></tr>
+        <tr><td class="role">Koordinator Kajian &amp; Dakwah</td><td class="name">[isi nama]</td></tr>
+        <tr><td class="role">Koordinator Media &amp; Humas</td><td class="name">[isi nama]</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<div class="geo"></div>
+
+<!-- ================= JADWAL & KAJIAN ================= -->
+<section id="jadwal" class="page wrap">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Halaman · Jadwal &amp; Kajian</div>
+      <h2 class="page-title">Majelis ilmu rutin MJR</h2>
+    </div>
+    <p class="page-sub">Terbuka untuk umum, gratis, dan disiarkan langsung di YouTube dan Instagram.</p>
+  </div>
+  <div class="table-scroll">
+  <table class="kajian">
+    <thead><tr><th>Hari</th><th>Waktu</th><th>Kajian</th><th>Pengajar</th><th>Tempat</th></tr></thead>
+    <tbody>
+      <tr><td class="day">Senin</td><td class="time">Ba'da Maghrib</td><td class="title">Kajian Riyadhus Shalihin</td><td>Ust. Muhammad Halid Syar'ie</td><td>Masjid Jabal Rahmah</td></tr>
+      <tr><td class="day">Selasa</td><td class="time">Ba'da Maghrib</td><td class="title">Kajian Akidah &amp; Tauhid</td><td>Ust. Zainul Arifin</td><td>Masjid Jabal Rahmah</td></tr>
+      <tr><td class="day">Rabu</td><td class="time">Ba'da Subuh</td><td class="title">Kajian Fiqih Ibadah</td><td>Ust. Maududi Abdullah</td><td>Masjid Jabal Rahmah</td></tr>
+      <tr><td class="day">Kamis</td><td class="time">Ba'da Maghrib</td><td class="title">Kajian Muslimah</td><td>Ustadzah MJR</td><td>Ruang Muslimah MJR</td></tr>
+      <tr><td class="day">Jum'at</td><td class="time">07.30–09.00</td><td class="title">Kajian Pagi Jum'at</td><td>Bergantian ustadz MJR</td><td>Masjid Jabal Rahmah</td></tr>
+      <tr><td class="day">Sabtu</td><td class="time">Ba'da Ashar</td><td class="title">Halaqah Remaja &amp; Pemuda</td><td>Tim Pengajar MJR</td><td>Masjid Jabal Rahmah</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:16px"><span class="tag">contoh</span> <span style="font-size:13px;color:var(--muted);margin-left:8px">cek ulang nama ustadz &amp; jadwal ke pengurus sebelum publish</span></p>
+</section>
+
+<!-- ================= DONASI ================= -->
+<section id="donasi" class="donasi">
+  <div class="wrap donasi-grid">
+    <div>
+      <div class="eyebrow" style="color:rgba(255,255,255,.75)">Halaman · Donasi &amp; Infaq</div>
+      <h2>Dukung dakwah dan operasional masjid</h2>
+      <p style="color:rgba(255,255,255,.85);margin-top:14px;font-size:14.5px;line-height:1.6">Jazakallahu khairan atas dukungan Anda.</p>
+
+      <div class="rek-row">
+        <div><div class="rek-bank">Bank Syariah Indonesia</div><div class="rek-num">7123 4567 890</div><div class="rek-name">a.n. DKM Masjid Jabal Rahmah</div></div>
+        <button class="copy-btn">Salin</button>
+      </div>
+      <div class="rek-row">
+        <div><div class="rek-bank">Bank BCA</div><div class="rek-num">8901 234 567</div><div class="rek-name">a.n. DKM Masjid Jabal Rahmah</div></div>
+        <button class="copy-btn">Salin</button>
+      </div>
+      <div class="rek-row" style="border-bottom:none">
+        <div><div class="rek-bank">GoPay / Dana / OVO</div><div class="rek-num">0812 3456 7890</div><div class="rek-name">a.n. DKM MJR Bengkong</div></div>
+        <button class="copy-btn">Salin</button>
+      </div>
+      <p style="margin-top:18px"><span class="tag" style="border-color:#fff;color:#fff;background:transparent">contoh — ganti semua nomor</span></p>
+    </div>
+
+    <div class="qris-card">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Scan QRIS</div>
+      <div class="qris-box"><span>QRIS asli belum ada</span></div>
+      <a class="btn btn-primary" style="display:block;text-align:center;margin-top:20px">Konfirmasi via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="geo"></div>
+
+<!-- ================= ARTIKEL ================= -->
+<section id="artikel" class="page wrap">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Halaman · Artikel &amp; Pengumuman</div>
+      <h2 class="page-title">Kabar dan pengumuman MJR</h2>
+    </div>
+    <p class="page-sub">Nama halaman format: [Kategori] — [Judul] (Bulan Tahun) — pengganti sistem kategori yang tidak ada di Google Sites.</p>
+  </div>
+  <div class="art-list">
+    <div class="art-cat">Pengumuman</div>
+    <div class="art-item"><span class="t">Jadwal Kajian Ramadhan 2026</span><time>Feb 2026</time></div>
+    <div class="art-item"><span class="t">Perubahan Jadwal Kajian Muslimah</span><time>Jan 2026</time></div>
+    <div class="art-cat">Kegiatan</div>
+    <div class="art-item"><span class="t">Baksos Idul Adha 2026</span><time>Jun 2026</time></div>
+    <div class="art-item"><span class="t">Peringatan Maulid — Kajian Sirah Nabawiyah</span><time>Sep 2026</time></div>
+  </div>
+  <p style="margin-top:20px"><span class="tag">contoh</span></p>
+</section>
+
+<!-- ================= GALERI ================= -->
+<section id="galeri" class="page wrap">
+  <div class="eyebrow">Halaman · Galeri</div>
+  <h2 class="page-title">Kegiatan dan momen MJR</h2>
+  <div class="gal-grid">
+    <div class="gal-cell tall"><span>Suasana kajian</span></div>
+    <div class="gal-cell"><span>Kajian muslimah</span></div>
+    <div class="gal-cell"><span>Sholat berjamaah</span></div>
+    <div class="gal-cell"><span>Kegiatan sosial</span></div>
+    <div class="gal-cell"><span>Livestream</span></div>
+  </div>
+  <p style="margin-top:20px;font-size:13.5px;color:var(--muted)">Sumber: album Google Photos/Drive yang di-embed via Insert di Google Sites — bukan upload manual satu-satu.</p>
+</section>
+
+<div class="geo"></div>
+
+<!-- ================= KONTAK ================= -->
+<section id="kontak" class="page wrap">
+  <div class="eyebrow">Halaman · Kontak &amp; Lokasi</div>
+  <div class="kontak-grid">
+    <div>
+      <h2 class="page-title">Temukan kami di Bengkong</h2>
+      <dl class="info" style="margin-top:26px">
+        <div class="k">Alamat</div><div>Bengkong, Batam, Kepulauan Riau <span class="tag">contoh</span></div>
+        <div class="k">WhatsApp</div><div>0812-3456-7890 <span class="tag">contoh</span></div>
+        <div class="k">Instagram</div><div>@mjr_mengaji</div>
+        <div class="k">YouTube</div><div>MJR Bengkong</div>
+        <div class="k">Jam buka</div><div>Setiap hari, Subuh – Isya</div>
+      </dl>
+      <a class="btn btn-ghost" style="margin-top:24px;display:inline-block">Lihat di Google Maps</a>
+    </div>
+    <div class="photo-slot"><span>Peta lokasi — pakai Insert → Maps di Google Sites, bukan link keluar saja</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 26 26" fill="none"><path d="M13 2 L20 9 H6 Z" fill="#f4f3f1"/><rect x="10.5" y="9" width="5" height="10" fill="#f4f3f1"/><path d="M6 19 A7 7 0 0 1 20 19 Z" fill="#f4f3f1"/><rect x="12" y="0" width="2" height="4" fill="#ec3013"/><circle cx="13" cy="0" r="2.2" fill="#ec3013"/></svg>
+        Masjid Jabal Rahmah
+      </div>
+      <p class="foot-desc">Pusat dakwah Ahlus Sunnah wal Jama'ah di Bengkong, Batam.</p>
+    </div>
+    <div>
+      <div class="foot-h">Navigasi</div>
+      <div class="foot-links">
+        <a href="#jadwal">Jadwal kajian</a>
+        <a href="#profil">Profil masjid</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#donasi">Donasi</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-h">Media</div>
+      <div class="foot-links">
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 Masjid Jabal Rahmah — Bengkong, Batam</div>
+</footer>
